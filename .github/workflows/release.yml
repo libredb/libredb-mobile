@@ -1,7 +1,7 @@
 name: Release
 
-# Builds a signed Android App Bundle for one deployment and puts it on the Play internal testing track
-# (docs/release.md).
+# Builds a signed Android App Bundle for one deployment and puts it on the Play internal testing and production
+# tracks, and builds the iOS app and uploads it to App Store Connect (docs/release.md).
 # A version tag pushed by hand, or a release-please release (release-please.yml calls this workflow), builds and
 # uploads without waiting for anyone: the refs/tags/v* ruleset refuses a tag from anything but an organization admin,
 # so nothing else reaches the upload key (docs/release.md). A manual run is a dry run: it signs and never uploads.
