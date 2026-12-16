@@ -31,7 +31,7 @@ jobs:
     steps:
       - name: Release Please
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           # A pull request opened with GITHUB_TOKEN starts no workflow of its own, so every release pull request sat
           # at "action_required" until a human pressed Approve — six times on 2026-10-30 alone. Opened under a
