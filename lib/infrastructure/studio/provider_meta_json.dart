@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'package:libredb_mobile/shared/models/provider_meta.dart';
 
 /// Reads the answer of `POST /api/db/provider-meta`: `{capabilities, labels}` (`src/lib/db/types.ts` in Studio for
-/// the shape).
+/// the shape), and from Studio 2.x `engine` and `objectModel` beside them.
+///
+/// Studio 2.x states the container path shapes, the container name spelling and the derived groupings in
+/// `objectModel`; Studio 1.x states them in `capabilities` and sends no `objectModel`.
 ///
 /// Throws a [FormatException] when a required field is missing or has the wrong type; optional fields of an unexpected
 /// type are left out, so a newer Studio that adds fields reads as before.
@@ -13,10 +16,13 @@ final class ProviderMetaJson {
   static ProviderMeta read(String body) {
     final answer = _map(jsonDecode(body), 'answer');
     final capabilities = _map(answer['capabilities'], 'capabilities');
+    final objectModel = answer['objectModel'] == null ? capabilities : _map(answer['objectModel'], 'object model');
+    final engine = answer['engine'];
     final keyScan = capabilities['keyScan'];
     final masking = capabilities['maskingExemptColumns'];
     final rowActions = capabilities['rowActions'];
     return ProviderMeta(
+      engineId: engine is Map<String, dynamic> ? _optionalString(engine['id']) : null,
       queryLanguage: _string(capabilities['queryLanguage'], 'queryLanguage'),
       schemaRefreshPattern: _string(capabilities['schemaRefreshPattern'], 'schemaRefreshPattern'),
       queryDialect: _optionalString(capabilities['queryDialect']),
@@ -46,18 +52,19 @@ final class ProviderMetaJson {
       supportsColumnProfiling: capabilities['supportsColumnProfiling'] == false ? false : null,
       supportsSqlFormat: capabilities['supportsSqlFormat'] == false ? false : null,
       catalogSessions: capabilities['catalogSessions'] == true,
-      tablesAreDerivedGroupings: capabilities['tablesAreDerivedGroupings'] == true,
+      tablesAreDerivedGroupings: objectModel['tablesAreDerivedGroupings'] == true,
       // Studio declares only the literal `true`; absent means a request costs nothing to send.
       resumesBilledCompute: capabilities['resumesBilledCompute'] == true,
       identifierQuoting: _optionalString(capabilities['identifierQuoting']),
       defaultPort: capabilities['defaultPort'] is int ? capabilities['defaultPort'] as int : null,
+      countExpression: _optionalString(capabilities['countExpression']),
       statementTerminator: _optionalString(capabilities['statementTerminator']),
       // Studio tests both for `!== undefined`, so any value declares them; reading one as declared only refuses a
       // preview the app would otherwise write differently from Studio.
       declaresPreviewProjection: capabilities['previewProjection'] != null,
       declaresPreviewTimeWindow: capabilities['previewTimeWindow'] != null,
-      spellsContainerNamesAsEngine: capabilities['containerNameSpelling'] == 'engine',
-      containerPathShapes: _optionalString(capabilities['containerPathShapes']) ?? 'exact',
+      spellsContainerNamesAsEngine: objectModel['containerNameSpelling'] == 'engine',
+      containerPathShapes: _optionalString(objectModel['containerPathShapes']) ?? 'exact',
       rowActions: [
         if (rowActions is List)
           for (final action in rowActions) _rowAction(action),

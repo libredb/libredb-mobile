@@ -1,0 +1,330 @@
+{
+  "engine": {
+    "id": "db2",
+    "displayName": "Db2 LUW"
+  },
+  "objectModel": {
+    "containerLevels": [
+      {
+        "id": "schema",
+        "label": "Schema",
+        "labelPlural": "Schemas"
+      }
+    ],
+    "containerPathShapes": "exact",
+    "containerNameSpelling": null,
+    "containersNameKinds": false,
+    "tablesAreDerivedGroupings": false,
+    "schemaDiffScope": null,
+    "declaresForeignKeys": true,
+    "objectKinds": [
+      {
+        "id": "table",
+        "role": "relation",
+        "label": "Table",
+        "labelPlural": "Tables",
+        "hasColumns": true,
+        "acceptsRowWrites": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "sourceLanguage": "sql",
+        "hasColumns": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "materialized_query_table",
+        "role": "relation",
+        "label": "Materialized Query Table",
+        "labelPlural": "Materialized Query Tables",
+        "sourceLanguage": "sql",
+        "hasColumns": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "alias",
+        "role": "config",
+        "label": "Alias",
+        "labelPlural": "Aliases",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "sequence",
+        "role": "config",
+        "label": "Sequence",
+        "labelPlural": "Sequences",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "module",
+        "role": "group",
+        "label": "Module",
+        "labelPlural": "Modules",
+        "childKinds": [
+          "procedure",
+          "function"
+        ],
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "procedure",
+        "role": "routine",
+        "label": "Procedure",
+        "labelPlural": "Procedures",
+        "sourceLanguage": "sql",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "sourceLanguage": "sql",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "trigger",
+        "role": "attached",
+        "label": "Trigger",
+        "labelPlural": "Triggers",
+        "sourceLanguage": "sql",
+        "attachedTo": "table",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      }
+    ],
+    "openNamedKinds": [],
+    "rowActions": [],
+    "tablesNeedContainer": false,
+    "agentWalkScope": null,
+    "maskedNameKinds": []
+  },
+  "capabilities": {
+    "queryLanguage": "sql",
+    "supportsExplain": false,
+    "supportsResultPagination": true,
+    "supportsExternalQueryLimiting": false,
+    "supportsConnectionString": false,
+    "defaultPort": null,
+    "schemaRefreshPattern": "(CREATE|DROP|ALTER|TRUNCATE)\\b",
+    "implicitCommitStatements": [
+      "BEGIN",
+      "CALL"
+    ],
+    "implicitCommitExceptions": [],
+    "supportsInlineRowEdit": true,
+    "supportsTestDataGeneration": true,
+    "identifierQuoting": "double",
+    "supportsMaintenance": true,
+    "maintenanceOperations": [
+      "analyze",
+      "optimize"
+    ],
+    "maintenanceOperationSpecs": {
+      "analyze": {
+        "label": "Run Statistics",
+        "perEntity": true,
+        "global": false,
+        "kinds": [
+          "table",
+          "materialized_query_table"
+        ]
+      },
+      "optimize": {
+        "label": "Reorganize Table",
+        "perEntity": true,
+        "global": false,
+        "kinds": [
+          "table",
+          "materialized_query_table"
+        ]
+      }
+    },
+    "supportsQueryCancel": false,
+    "supportsTransactions": true,
+    "containerLevels": [
+      {
+        "id": "schema",
+        "label": "Schema",
+        "labelPlural": "Schemas"
+      }
+    ],
+    "objectKinds": [
+      {
+        "id": "table",
+        "role": "relation",
+        "label": "Table",
+        "labelPlural": "Tables",
+        "hasColumns": true,
+        "acceptsRowWrites": true
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "hasColumns": true
+      },
+      {
+        "id": "materialized_query_table",
+        "role": "relation",
+        "label": "Materialized Query Table",
+        "labelPlural": "Materialized Query Tables",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "hasColumns": true
+      },
+      {
+        "id": "alias",
+        "role": "config",
+        "label": "Alias",
+        "labelPlural": "Aliases"
+      },
+      {
+        "id": "sequence",
+        "role": "config",
+        "label": "Sequence",
+        "labelPlural": "Sequences"
+      },
+      {
+        "id": "module",
+        "role": "group",
+        "label": "Module",
+        "labelPlural": "Modules",
+        "childKinds": [
+          "procedure",
+          "function"
+        ]
+      },
+      {
+        "id": "procedure",
+        "role": "routine",
+        "label": "Procedure",
+        "labelPlural": "Procedures",
+        "hasSource": true,
+        "sourceLanguage": "sql"
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "hasSource": true,
+        "sourceLanguage": "sql"
+      },
+      {
+        "id": "trigger",
+        "role": "attached",
+        "label": "Trigger",
+        "labelPlural": "Triggers",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "attachedTo": "table"
+      }
+    ],
+    "declaresForeignKeys": true
+  },
+  "runControls": "declared",
+  "labels": {
+    "entityName": "Table",
+    "entityNamePlural": "Tables",
+    "rowName": "row",
+    "rowNamePlural": "rows",
+    "selectAction": "Select Top 50",
+    "generateAction": "Generate Query",
+    "analyzeAction": "Run Statistics",
+    "vacuumAction": "Reorganize Table",
+    "searchPlaceholder": "Search tables or columns...",
+    "analyzeGlobalLabel": "Run Analyze",
+    "analyzeGlobalTitle": "Update Statistics",
+    "analyzeGlobalDesc": "Updates the planner's statistics for all tables in the database to improve query optimization.",
+    "vacuumGlobalLabel": "Run Vacuum",
+    "vacuumGlobalTitle": "Reclaim Space",
+    "vacuumGlobalDesc": "Removes dead rows from tables and returns space to the operating system.",
+    "vacuumActionOperation": "optimize"
+  }
+}
