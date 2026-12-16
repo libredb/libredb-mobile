@@ -15,6 +15,7 @@ class ProviderMeta extends Equatable {
     required this.schemaRefreshPattern,
     required this.containerLevels,
     required this.objectKinds,
+    this.engineId,
     this.queryDialect,
     this.explainFormat,
     this.maskingExemptColumns,
@@ -29,6 +30,7 @@ class ProviderMeta extends Equatable {
     this.resumesBilledCompute = false,
     this.identifierQuoting,
     this.defaultPort,
+    this.countExpression,
     this.statementTerminator,
     this.declaresPreviewProjection = false,
     this.declaresPreviewTimeWindow = false,
@@ -44,6 +46,9 @@ class ProviderMeta extends Equatable {
   /// The compiled `schemaRefreshPattern`s of this run, null for one Dart cannot compile, so each pattern is compiled
   /// and warned about once.
   static final _refreshPatterns = <String, RegExp?>{};
+
+  /// The engine's type id, such as `postgres`, which Studio 2.x names in the answer; null from Studio 1.x.
+  final String? engineId;
 
   /// `sql`, `json`, `promql`, `cypher` or `influxql`.
   final String queryLanguage;
@@ -84,10 +89,13 @@ class ProviderMeta extends Equatable {
   /// How the engine quotes an identifier: `double`, `backtick`, `double-always` or `backtick-always`.
   final String? identifierQuoting;
 
-  /// The engine's default port, which Studio's generators read as its SQL dialect when no [identifierQuoting] is
-  /// declared: 1521 Oracle, 1433 SQL Server, 3306 MySQL, 8888 Druid, 8091 Couchbase, and the PostgreSQL rule for any
-  /// other port or none.
+  /// The engine's default port, null from Studio 2.x. Studio 1.x's generators read it as the engine's SQL dialect when
+  /// no [identifierQuoting] is declared: 1521 Oracle, 1433 SQL Server, 3306 MySQL, 8888 Druid, 8091 Couchbase, and the
+  /// PostgreSQL rule for any other port or none.
   final int? defaultPort;
+
+  /// What a row count selects when it is not `COUNT(*)`, such as `COUNT_BIG(*)`; Studio 2.x declares it.
+  final String? countExpression;
 
   /// How a generated statement ends: `none` for an engine whose grammar has no terminator, else `;`.
   final String? statementTerminator;
@@ -143,6 +151,7 @@ class ProviderMeta extends Equatable {
 
   @override
   List<Object?> get props => [
+    engineId,
     queryLanguage,
     queryDialect,
     explainFormat,
@@ -160,6 +169,7 @@ class ProviderMeta extends Equatable {
     resumesBilledCompute,
     identifierQuoting,
     defaultPort,
+    countExpression,
     statementTerminator,
     declaresPreviewProjection,
     declaresPreviewTimeWindow,

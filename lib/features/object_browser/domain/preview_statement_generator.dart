@@ -43,10 +43,12 @@ final class PreviewUnavailable extends PreviewAnswer {
 /// The preview is `SELECT * FROM <path>` with the terminator and no row bound in the text: the bound travels as the
 /// run's page limit, so Studio's limiter appends it. The path is always fully qualified, each segment quoted only when
 /// it would not round-trip bare (`quoteIdentifier`): by the declared `identifierQuoting` when there is one, else by the
-/// default port. MongoDB, the one `json` engine without a dialect, gets its find and count commands.
+/// default port. MongoDB gets its find and count commands: it is the `json` engine that declares no dialect in
+/// Studio 1.x and the dialect `mongodb` in Studio 2.x.
 ///
-/// It refuses what Studio refuses and what the app does not port: a declared `queryDialect`, `previewProjection`,
-/// `previewTimeWindow`, `containerNameSpelling: "engine"`, Couchbase (port 8091), every query language other than
+/// It refuses what Studio refuses and what the app does not port: any other declared `queryDialect`,
+/// `previewProjection`, `previewTimeWindow`, `containerNameSpelling: "engine"`, the engines whose preview Studio 2.x
+/// writes on its server (Couchbase and Db2), Couchbase in Studio 1.x (port 8091), every query language other than
 /// `sql` and `json`, a quoting it does not know, an empty path, a kind that is not a relation the object surface lists,
 /// and every kind of an engine whose relation kind withholds its names, since Studio's `relationKindIds` throws there.
 /// The count is offered only where `offersCountQuery` allows it and the preview is offered too.
@@ -55,6 +57,10 @@ class PreviewStatementGenerator {
 
   static const _couchbasePort = 8091;
   static const _druidPort = 8888;
+
+  /// The SQL engines whose preview Studio 2.x writes on its server, the ones with `sqlRequestFunctions` in
+  /// `GET /api/engines`: Couchbase adds the document's id, and Db2 names its columns.
+  static const _serverWritten = {'couchbase', 'db2'};
 
   /// The preview limit Studio's find command writes, and the page size of a SQL preview (`PREVIEW_PAGE_SIZE`).
   static const pageSize = 50;
@@ -82,7 +88,8 @@ class PreviewStatementGenerator {
       return _json(meta, path, {'operation': 'count', 'filter': <String, Object?>{}});
     }
     // COUNT returns an int on SQL Server; COUNT_BIG keeps a count past two billion.
-    final count = meta.defaultPort == 1433 ? 'COUNT_BIG(*)' : 'COUNT(*)';
+    // Studio 2.x declares the expression; Studio 1.x leaves it to the port.
+    final count = meta.countExpression ?? (meta.defaultPort == 1433 ? 'COUNT_BIG(*)' : 'COUNT(*)');
     return PreviewStatement(
       statement: 'SELECT $count AS row_count\nFROM ${_quotePath(meta, path)}${_terminator(meta)}',
       catalog: _catalogOf(meta, path),
@@ -95,12 +102,14 @@ class PreviewStatementGenerator {
       return const PreviewUnavailable('a relation kind withholds its names');
     }
     if (path.isEmpty) return const PreviewUnavailable('the path has no segments');
-    if (meta.queryDialect != null) return const PreviewUnavailable('a declared query dialect');
+    final isMongoDb = meta.queryLanguage == 'json' && meta.queryDialect == 'mongodb';
+    if (meta.queryDialect != null && !isMongoDb) return const PreviewUnavailable('a declared query dialect');
     switch (meta.queryLanguage) {
       case 'json':
         return null;
       case 'sql':
         if (meta.defaultPort == _couchbasePort) return const PreviewUnavailable('Couchbase');
+        if (_serverWritten.contains(meta.engineId)) return const PreviewUnavailable('written on the server');
         if (meta.declaresPreviewProjection) return const PreviewUnavailable('previewProjection');
         if (meta.declaresPreviewTimeWindow) return const PreviewUnavailable('previewTimeWindow');
         if (meta.spellsContainerNamesAsEngine) return const PreviewUnavailable('containerNameSpelling engine');

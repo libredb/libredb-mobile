@@ -1,4 +1,5 @@
 import 'package:alchemist/alchemist.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,8 @@ import 'package:libredb_mobile/features/onboarding/presentation/steps/onboarding
 
 import '../../../../support/golden_app.dart' show goldenScreen, kGoldenScreenSize;
 import '../../../../support/test_env.dart';
+
+final _today = Clock.fixed(DateTime(2026, 11, 3));
 
 /// What the introduction draws: all six screens of the deck, in both brightnesses.
 ///
@@ -24,6 +27,9 @@ import '../../../../support/test_env.dart';
 /// test and a composed frame would need a hook in the page that exists for no other reason. A failing image then
 /// names the step that moved. The interaction also asserts the counter, so a swipe that lands on the wrong screen
 /// fails the test instead of silently blessing a wrong image.
+///
+/// The clock is fixed, because screen 6 writes a day counted back from today: on a day of two digits that line wraps
+/// and the cards below it move.
 ///
 /// Languages are not repeated here: `onboarding_page_locales_test.dart` holds the Turkish copy, and the hero art is
 /// language-free, so a second set of twelve images would mostly re-draw the same pixels.
@@ -52,7 +58,7 @@ void main() {
         fileName: 'onboarding_page_${step + 1}_$name',
         pumpBeforeTest: pumpOnce,
         whilePerforming: (tester) async {
-          await swipeTo(tester, step);
+          await withClock(_today, () => swipeTo(tester, step));
           return null;
         },
         builder: () => GoldenTestGroup(

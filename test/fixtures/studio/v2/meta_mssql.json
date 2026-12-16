@@ -1,0 +1,304 @@
+{
+  "engine": {
+    "id": "mssql",
+    "displayName": "SQL Server"
+  },
+  "objectModel": {
+    "containerLevels": [
+      {
+        "id": "catalog",
+        "label": "Database",
+        "labelPlural": "Databases"
+      },
+      {
+        "id": "schema",
+        "label": "Schema",
+        "labelPlural": "Schemas"
+      }
+    ],
+    "containerPathShapes": "prefixes",
+    "containerNameSpelling": null,
+    "containersNameKinds": false,
+    "tablesAreDerivedGroupings": false,
+    "schemaDiffScope": null,
+    "declaresForeignKeys": true,
+    "objectKinds": [
+      {
+        "id": "table",
+        "role": "relation",
+        "label": "Table",
+        "labelPlural": "Tables",
+        "hasColumns": true,
+        "acceptsRowWrites": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "sourceLanguage": "sql",
+        "hasColumns": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "procedure",
+        "role": "routine",
+        "label": "Stored Procedure",
+        "labelPlural": "Stored Procedures",
+        "sourceLanguage": "sql",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "sourceLanguage": "sql",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "trigger",
+        "role": "attached",
+        "label": "Trigger",
+        "labelPlural": "Triggers",
+        "sourceLanguage": "sql",
+        "attachedTo": "table",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "synonym",
+        "role": "config",
+        "label": "Synonym",
+        "labelPlural": "Synonyms",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "sequence",
+        "role": "config",
+        "label": "Sequence",
+        "labelPlural": "Sequences",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      }
+    ],
+    "openNamedKinds": [],
+    "rowActions": [],
+    "tablesNeedContainer": false,
+    "agentWalkScope": null,
+    "maskedNameKinds": []
+  },
+  "capabilities": {
+    "queryLanguage": "sql",
+    "supportsExplain": false,
+    "supportsResultPagination": true,
+    "supportsExternalQueryLimiting": false,
+    "supportsConnectionString": false,
+    "defaultPort": null,
+    "schemaRefreshPattern": "(CREATE|DROP|ALTER|TRUNCATE)\\b",
+    "createTable": {
+      "autoIncrement": {
+        "clause": "INT IDENTITY(1,1) PRIMARY KEY"
+      },
+      "columnConstraints": true,
+      "keyType": "INT",
+      "types": [
+        "VARCHAR(255)",
+        "NVARCHAR(MAX)",
+        "INT",
+        "BIGINT",
+        "BIT",
+        "DATETIME2",
+        "DATE",
+        "UNIQUEIDENTIFIER",
+        "DECIMAL(10,2)"
+      ]
+    },
+    "supportsInlineRowEdit": true,
+    "supportsTestDataGeneration": true,
+    "selectRowBound": "top",
+    "countExpression": "COUNT_BIG(*)",
+    "supportsMaintenance": true,
+    "maintenanceOperations": [
+      "analyze",
+      "check",
+      "optimize",
+      "kill"
+    ],
+    "maintenanceOperationSpecs": {
+      "analyze": {
+        "label": "Update Statistics",
+        "perEntity": true,
+        "global": true
+      },
+      "check": {
+        "label": "Check Database",
+        "perEntity": false,
+        "global": true
+      },
+      "optimize": {
+        "label": "Rebuild Indexes",
+        "perEntity": true,
+        "global": true
+      },
+      "kill": {
+        "label": "Kill Session",
+        "perEntity": false,
+        "global": false
+      }
+    },
+    "supportsQueryCancel": true,
+    "supportsTransactions": true,
+    "containerLevels": [
+      {
+        "id": "catalog",
+        "label": "Database",
+        "labelPlural": "Databases"
+      },
+      {
+        "id": "schema",
+        "label": "Schema",
+        "labelPlural": "Schemas"
+      }
+    ],
+    "containerPathShapes": "prefixes",
+    "objectKinds": [
+      {
+        "id": "table",
+        "role": "relation",
+        "label": "Table",
+        "labelPlural": "Tables",
+        "hasColumns": true,
+        "acceptsRowWrites": true
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "hasColumns": true
+      },
+      {
+        "id": "procedure",
+        "role": "routine",
+        "label": "Stored Procedure",
+        "labelPlural": "Stored Procedures",
+        "hasSource": true,
+        "sourceLanguage": "sql"
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "hasSource": true,
+        "sourceLanguage": "sql"
+      },
+      {
+        "id": "trigger",
+        "role": "attached",
+        "label": "Trigger",
+        "labelPlural": "Triggers",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "attachedTo": "table"
+      },
+      {
+        "id": "synonym",
+        "role": "config",
+        "label": "Synonym",
+        "labelPlural": "Synonyms"
+      },
+      {
+        "id": "sequence",
+        "role": "config",
+        "label": "Sequence",
+        "labelPlural": "Sequences"
+      }
+    ],
+    "declaresForeignKeys": true
+  },
+  "runControls": "declared",
+  "labels": {
+    "entityName": "Table",
+    "entityNamePlural": "Tables",
+    "rowName": "row",
+    "rowNamePlural": "rows",
+    "selectAction": "Select Top 50",
+    "generateAction": "Generate Query",
+    "analyzeAction": "Update Statistics",
+    "vacuumAction": "Rebuild Indexes",
+    "searchPlaceholder": "Search tables or columns...",
+    "analyzeGlobalLabel": "Update Stats",
+    "analyzeGlobalTitle": "Update Statistics",
+    "analyzeGlobalDesc": "Updates query optimizer statistics for all tables to improve query performance.",
+    "vacuumGlobalLabel": "Rebuild Indexes",
+    "vacuumGlobalTitle": "Rebuild All Indexes",
+    "vacuumGlobalDesc": "Rebuilds all indexes to reclaim space and reduce fragmentation.",
+    "vacuumActionOperation": "optimize",
+    "slowQueriesEmptyState": "Query stats come from sys.dm_exec_query_stats, which needs the VIEW SERVER STATE permission."
+  }
+}
