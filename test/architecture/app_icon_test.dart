@@ -83,6 +83,7 @@ void main() {
     final ios = await _topMarginFraction('ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png');
     final android = await _topMarginFraction('android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png');
 
+    expect(ios, inExclusiveRange(0, 1), reason: 'no mark found between the ground and the far edge of the iOS icon');
     expect(
       ios,
       closeTo(android, 0.015),
@@ -123,10 +124,11 @@ void main() {
 }
 
 /// The fraction of the tile, from the top, that is the plain ground before the mark begins — a stand-in for the
-/// mark's size that does not depend on the tile's resolution. The ground is the design system's dark page; a pixel
-/// counts as the mark once it is opaque and far enough from that ground to not be an anti-aliased edge of it.
+/// mark's size that does not depend on the tile's resolution. The ground is read from the icon's own corner, so the
+/// measure follows the ground when it changes; a pixel counts as the mark once it is opaque and far enough from that
+/// ground to not be an anti-aliased edge of it.
 Future<double> _topMarginFraction(String path) async {
-  const ground = (0x0B, 0x0D, 0x18);
+  final ground = await _cornerRgb(path);
   final codec = await ui.instantiateImageCodec(await File(path).readAsBytes());
   final image = (await codec.getNextFrame()).image;
   final data = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
