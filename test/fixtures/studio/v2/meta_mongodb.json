@@ -1,0 +1,149 @@
+{
+  "engine": {
+    "id": "mongodb",
+    "displayName": "MongoDB"
+  },
+  "objectModel": {
+    "containerLevels": [
+      {
+        "id": "schema",
+        "label": "Database",
+        "labelPlural": "Databases"
+      }
+    ],
+    "containerPathShapes": "exact",
+    "containerNameSpelling": null,
+    "containersNameKinds": false,
+    "tablesAreDerivedGroupings": false,
+    "schemaDiffScope": null,
+    "declaresForeignKeys": false,
+    "objectKinds": [
+      {
+        "id": "collection",
+        "role": "relation",
+        "label": "Collection",
+        "labelPlural": "Collections",
+        "hasColumns": true,
+        "acceptsRowWrites": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "sourceLanguage": "json",
+        "hasColumns": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      }
+    ],
+    "openNamedKinds": [],
+    "rowActions": [],
+    "tablesNeedContainer": false,
+    "agentWalkScope": null,
+    "maskedNameKinds": []
+  },
+  "capabilities": {
+    "queryLanguage": "json",
+    "queryDialect": "mongodb",
+    "supportsExplain": false,
+    "supportsExternalQueryLimiting": false,
+    "supportsConnectionString": false,
+    "defaultPort": null,
+    "schemaRefreshPattern": "\"operation\"\\s*:\\s*\"(insert|delete|update)",
+    "supportsTestDataGeneration": true,
+    "supportsMaintenance": true,
+    "maintenanceOperations": [
+      "vacuum",
+      "analyze",
+      "check",
+      "kill"
+    ],
+    "maintenanceOperationSpecs": {
+      "vacuum": {
+        "label": "Compact Collection",
+        "perEntity": true,
+        "global": true
+      },
+      "analyze": {
+        "label": "Validate Collection",
+        "perEntity": true,
+        "global": true
+      },
+      "check": {
+        "label": "Check Collection",
+        "perEntity": true,
+        "global": false
+      },
+      "kill": {
+        "label": "Kill Operation",
+        "perEntity": false,
+        "global": false
+      }
+    },
+    "supportsQueryCancel": false,
+    "supportsTransactions": false,
+    "containerLevels": [
+      {
+        "id": "schema",
+        "label": "Database",
+        "labelPlural": "Databases"
+      }
+    ],
+    "objectKinds": [
+      {
+        "id": "collection",
+        "role": "relation",
+        "label": "Collection",
+        "labelPlural": "Collections",
+        "hasColumns": true,
+        "acceptsRowWrites": true
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "hasSource": true,
+        "sourceLanguage": "json",
+        "hasColumns": true
+      }
+    ],
+    "declaresForeignKeys": false
+  },
+  "runControls": "declared",
+  "labels": {
+    "entityName": "Collection",
+    "entityNamePlural": "Collections",
+    "rowName": "document",
+    "rowNamePlural": "documents",
+    "selectAction": "Find Documents",
+    "generateAction": "Generate Find",
+    "analyzeAction": "Validate Collection",
+    "vacuumAction": "Compact Collection",
+    "searchPlaceholder": "Search collections or fields...",
+    "analyzeGlobalLabel": "Run Validate",
+    "analyzeGlobalTitle": "Validate Collections",
+    "analyzeGlobalDesc": "Checks collection structure and indexes integrity for all collections.",
+    "vacuumGlobalLabel": "Run Compact",
+    "vacuumGlobalTitle": "Compact Storage",
+    "vacuumGlobalDesc": "Defragments and compacts collection storage to reclaim disk space.",
+    "slowQueriesEmptyState": "Query stats come from the database profiler - run db.setProfilingLevel() to start recording into system.profile."
+  }
+}

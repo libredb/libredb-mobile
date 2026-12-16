@@ -1,0 +1,169 @@
+{
+  "engine": {
+    "id": "spark",
+    "displayName": "Apache Spark"
+  },
+  "objectModel": {
+    "containerLevels": [
+      {
+        "id": "catalog",
+        "label": "Catalog",
+        "labelPlural": "Catalogs"
+      },
+      {
+        "id": "schema",
+        "label": "Namespace",
+        "labelPlural": "Namespaces"
+      }
+    ],
+    "containerPathShapes": "exact",
+    "containerNameSpelling": "engine",
+    "containersNameKinds": false,
+    "tablesAreDerivedGroupings": false,
+    "schemaDiffScope": null,
+    "declaresForeignKeys": false,
+    "objectKinds": [
+      {
+        "id": "table",
+        "role": "relation",
+        "label": "Table",
+        "labelPlural": "Tables",
+        "sourceLanguage": "sql",
+        "hasColumns": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "sourceLanguage": "sql",
+        "hasColumns": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      }
+    ],
+    "openNamedKinds": [],
+    "rowActions": [],
+    "tablesNeedContainer": false,
+    "agentWalkScope": {
+      "mode": "session-default",
+      "alsoWalk": [],
+      "whenNoDefault": {
+        "walk": "parent-default-children",
+        "skip": []
+      }
+    },
+    "maskedNameKinds": []
+  },
+  "capabilities": {
+    "queryLanguage": "sql",
+    "supportsExplain": true,
+    "explainFormat": "spark-text",
+    "supportsExternalQueryLimiting": false,
+    "supportsConnectionString": false,
+    "defaultPort": null,
+    "schemaRefreshPattern": "^\\s*(CREATE|DROP|ALTER|REPLACE|REPAIR|MSCK)\\b",
+    "identifierQuoting": "backtick-always",
+    "supportsMaintenance": false,
+    "maintenanceOperations": [],
+    "supportsQueryCancel": true,
+    "supportsTransactions": false,
+    "containerLevels": [
+      {
+        "id": "catalog",
+        "label": "Catalog",
+        "labelPlural": "Catalogs"
+      },
+      {
+        "id": "schema",
+        "label": "Namespace",
+        "labelPlural": "Namespaces"
+      }
+    ],
+    "containerNameSpelling": "engine",
+    "objectKinds": [
+      {
+        "id": "table",
+        "role": "relation",
+        "label": "Table",
+        "labelPlural": "Tables",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "hasColumns": true
+      },
+      {
+        "id": "view",
+        "role": "relation",
+        "label": "View",
+        "labelPlural": "Views",
+        "hasSource": true,
+        "sourceLanguage": "sql",
+        "hasColumns": true
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions"
+      }
+    ],
+    "agentWalkScope": {
+      "mode": "session-default",
+      "whenNoDefault": {
+        "walk": "parent-default-children"
+      }
+    },
+    "declaresForeignKeys": false
+  },
+  "runControls": "declared",
+  "labels": {
+    "entityName": "Table",
+    "entityNamePlural": "Tables",
+    "rowName": "row",
+    "rowNamePlural": "rows",
+    "selectAction": "Select Top 50",
+    "generateAction": "Generate Query",
+    "analyzeAction": "Analyze Table",
+    "vacuumAction": "Vacuum Table",
+    "searchPlaceholder": "Search tables or columns...",
+    "analyzeGlobalLabel": "Run Analyze",
+    "analyzeGlobalTitle": "Not Run from Studio",
+    "analyzeGlobalDesc": "Spark computes table statistics with ANALYZE TABLE, which runs a job on the cluster; Studio does not run it in this version.",
+    "vacuumGlobalLabel": "Run Vacuum",
+    "vacuumGlobalTitle": "Not Run from Studio",
+    "vacuumGlobalDesc": "Spark has no VACUUM of its own; table formats such as Delta and Iceberg run their own maintenance."
+  }
+}
