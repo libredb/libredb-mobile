@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.5](https://github.com/libredb/libredb-mobile/compare/v1.2.4...v1.2.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **icon:** give both platforms the design system's white store icon ([#505](https://github.com/libredb/libredb-mobile/issues/505)) ([5b153ca](https://github.com/libredb/libredb-mobile/commit/5b153cad75ae8813d7f5bf7b378ee23fdcc31c5b))
+* **object-browser:** read the engine declarations of Studio 2.x ([#509](https://github.com/libredb/libredb-mobile/issues/509)) ([09fced6](https://github.com/libredb/libredb-mobile/commit/09fced6d48502a91232dade57b5bc48bd87884b5))
+
 ## [1.2.4](https://github.com/libredb/libredb-mobile/compare/v1.2.3...v1.2.4) (2026-11-03)
 
 
