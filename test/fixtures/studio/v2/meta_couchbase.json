@@ -1,0 +1,181 @@
+{
+  "engine": {
+    "id": "couchbase",
+    "displayName": "Couchbase"
+  },
+  "objectModel": {
+    "containerLevels": [
+      {
+        "id": "catalog",
+        "label": "Bucket",
+        "labelPlural": "Buckets"
+      },
+      {
+        "id": "schema",
+        "label": "Scope",
+        "labelPlural": "Scopes"
+      }
+    ],
+    "containerPathShapes": "prefixes",
+    "containerNameSpelling": null,
+    "containersNameKinds": false,
+    "tablesAreDerivedGroupings": false,
+    "schemaDiffScope": null,
+    "declaresForeignKeys": false,
+    "objectKinds": [
+      {
+        "id": "collection",
+        "role": "relation",
+        "label": "Collection",
+        "labelPlural": "Collections",
+        "hasColumns": true,
+        "acceptsRowWrites": true,
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "sourceLanguage": "sql",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": true,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "attachedTo": null,
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      },
+      {
+        "id": "index",
+        "role": "config",
+        "label": "Index",
+        "labelPlural": "Indexes",
+        "attachedTo": "collection",
+        "enumeratedBy": null,
+        "machineNames": null,
+        "hasSource": false,
+        "sourceLanguage": null,
+        "hasColumns": false,
+        "acceptsSourceEdits": false,
+        "childKinds": [],
+        "acceptsRowWrites": false,
+        "countIsListing": false,
+        "group": null
+      }
+    ],
+    "openNamedKinds": [],
+    "rowActions": [],
+    "tablesNeedContainer": false,
+    "agentWalkScope": null,
+    "maskedNameKinds": []
+  },
+  "capabilities": {
+    "queryLanguage": "sql",
+    "supportsExplain": true,
+    "explainFormat": "couchbase-json",
+    "supportsResultPagination": true,
+    "supportsExternalQueryLimiting": false,
+    "supportsConnectionString": false,
+    "defaultPort": null,
+    "schemaRefreshPattern": "\\b(CREATE|DROP|ALTER)\\s+(COLLECTION|SCOPE|INDEX)\\b",
+    "identifierQuoting": "backtick-always",
+    "supportsMaintenance": true,
+    "maintenanceOperations": [
+      "analyze",
+      "reindex",
+      "kill"
+    ],
+    "maintenanceOperationSpecs": {
+      "analyze": {
+        "label": "Update Statistics",
+        "perEntity": true,
+        "global": false
+      },
+      "reindex": {
+        "label": "Build Deferred Indexes",
+        "perEntity": true,
+        "global": false
+      },
+      "kill": {
+        "label": "Cancel Request",
+        "perEntity": false,
+        "global": false
+      }
+    },
+    "supportsQueryCancel": false,
+    "supportsTransactions": false,
+    "containerLevels": [
+      {
+        "id": "catalog",
+        "label": "Bucket",
+        "labelPlural": "Buckets"
+      },
+      {
+        "id": "schema",
+        "label": "Scope",
+        "labelPlural": "Scopes"
+      }
+    ],
+    "containerPathShapes": "prefixes",
+    "objectKinds": [
+      {
+        "id": "collection",
+        "role": "relation",
+        "label": "Collection",
+        "labelPlural": "Collections",
+        "hasColumns": true,
+        "acceptsRowWrites": true
+      },
+      {
+        "id": "function",
+        "role": "routine",
+        "label": "Function",
+        "labelPlural": "Functions",
+        "hasSource": true,
+        "sourceLanguage": "sql"
+      },
+      {
+        "id": "index",
+        "role": "config",
+        "label": "Index",
+        "labelPlural": "Indexes",
+        "attachedTo": "collection"
+      }
+    ],
+    "declaresForeignKeys": false
+  },
+  "runControls": "declared",
+  "labels": {
+    "entityName": "Collection",
+    "entityNamePlural": "Collections",
+    "rowName": "document",
+    "rowNamePlural": "documents",
+    "selectAction": "Select Documents",
+    "generateAction": "Generate Query",
+    "analyzeAction": "Update Statistics",
+    "vacuumAction": "Compact",
+    "searchPlaceholder": "Search collections or fields...",
+    "analyzeGlobalLabel": "Update Statistics",
+    "analyzeGlobalTitle": "Update Statistics",
+    "analyzeGlobalDesc": "Runs UPDATE STATISTICS on a collection so the cost-based optimizer plans against current distributions. Enterprise Edition only.",
+    "vacuumGlobalLabel": "Compact",
+    "vacuumGlobalTitle": "Compact Storage",
+    "vacuumGlobalDesc": "Couchbase compacts its data files automatically; there is no manual equivalent to run here.",
+    "reindexGlobalLabel": "Build Indexes",
+    "reindexGlobalTitle": "Build Deferred GSI Indexes",
+    "reindexGlobalDesc": "Runs BUILD INDEX for the deferred global secondary indexes of one collection; it needs a collection, so run it from the collection rather than here.",
+    "slowQueriesEmptyState": "Query stats come from system:completed_requests, which keeps only requests over the query service's threshold."
+  }
+}

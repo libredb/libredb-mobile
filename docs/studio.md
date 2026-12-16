@@ -1356,6 +1356,27 @@ record me_idp_unavailable /auth/me                                              
 
 `test/infrastructure/studio/recorded_studio_answers_test.dart` reads every one of them.
 
+### Studio 2.x declarations
+
+`tool/studio-dev` still runs Studio 1.1.0 by default, and the app works with Studio 1.1.0 and with Studio 2.x, which Platform 1.4.0 installs.
+Studio 2.x declares an engine in another shape in `POST /api/db/provider-meta`:
+
+- `defaultPort` is always null, `engine.id` names the engine, and `countExpression` states a row count other than `COUNT(*)`.
+- `objectModel` holds `containerPathShapes`, `containerNameSpelling` and `tablesAreDerivedGroupings`, which Studio 1.x sends in `capabilities`.
+- MongoDB declares the query dialect `mongodb`.
+- The previews of Couchbase and Db2 are written on Studio's server, so the app offers none for them.
+
+`test/fixtures/studio/v2/meta_<engine>.json` are the answers of Studio 2.3.0, recorded on 2026-12-16 as `admin` with `STUDIO_IMAGE=ghcr.io/libredb/libredb-studio:2.3.0` and a connection in the body, since the route opens no database:
+
+```shell
+curl -sk https://localhost:9443/api/db/provider-meta -H "Authorization: Bearer $token" -H 'Content-Type: application/json' \
+  --data '{"connection":{"id":"p","name":"p","type":"mongodb","host":"db.example","port":1234,"user":"u","password":"p","database":"shop"}}' |
+  jq . > test/fixtures/studio/v2/meta_mongodb.json
+```
+
+`test/infrastructure/studio/studio_2_declarations_test.dart` reads them.
+With the `governed` profile, Studio 2.3.0 also needs `GOVERNANCE_ALLOWED_ENGINES`, such as `postgres`, or it does not start.
+
 ### Platform answers
 
 The answers under `test/fixtures/platform/` are recorded the same way from the `platform` profile, with `record_platform`, which sends the token only when `token` is set and passes any further arguments to curl:
