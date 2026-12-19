@@ -113,7 +113,8 @@ The defects it found are fixed ([#163][i163], [#164][i164], [#167][i167]), and [
 
 Ship the first store release of M2 to M5.
 Epic [#34][e34]; its end-to-end check is the full walkthrough on a physical Android phone ([#196][i196]) and on iOS ([#199][i199]).
-In progress: Android comes first, iOS follows on macOS, and the app is not in a store yet.
+In progress: the first release, 1.0.0, has shipped, and the app is on Google Play and the App Store.
+The items under Open are still to do.
 
 Merged:
 
@@ -125,13 +126,13 @@ Merged:
 - An app lock with biometrics or the device screen lock ([#195][i195], [PR #214][p214]).
 - A prod build that stops at start when Studio, Keycloak or Sentry is not https ([#218][i218], [PR #223][p223]).
 - Release signing and a tag-driven pipeline to Play internal testing ([#194][i194], [PR #207][p207]), with obfuscated release builds whose symbols go to Sentry ([#208][i208], [PR #228][p228]); see [release.md](release.md).
+- The native Sentry scrubber on iOS, since sentry-cocoa records events and breadcrumbs unmasked ([#198][i198], [PR #437][p437]); see [crash-reporting.md](crash-reporting.md).
 
 Open:
 
 - The Play store listing, privacy policy, Data safety answers and review access ([#197][i197]).
 - The Android walkthrough on a physical phone ([#196][i196]).
-- The iOS build and walkthroughs on macOS ([#91][i91]), the native Sentry scrubber on iOS, since sentry-cocoa records events and breadcrumbs unmasked ([#198][i198], [crash-reporting.md](crash-reporting.md)), and iOS signing and TestFlight ([#199][i199]).
-- The first release, 1.0.0, which follows the signing setup in [release.md](release.md).
+- The iOS walkthroughs on macOS and on a physical iPhone ([#91][i91], [#199][i199]).
 
 ## M7 Editor power tools
 
@@ -254,6 +255,7 @@ These stay out of the app; Studio's web UI serves them.
 [p223]: https://github.com/libredb/libredb-mobile/pull/223
 [p225]: https://github.com/libredb/libredb-mobile/pull/225
 [p228]: https://github.com/libredb/libredb-mobile/pull/228
+[p437]: https://github.com/libredb/libredb-mobile/pull/437
 [e31]: https://github.com/libredb/libredb-mobile/issues/31
 [e32]: https://github.com/libredb/libredb-mobile/issues/32
 [e33]: https://github.com/libredb/libredb-mobile/issues/33

@@ -12,10 +12,11 @@ The phone holds a Keycloak session and sends Keycloak's access token to Studio; 
 
 ## Status
 
+The app is on [Google Play](https://play.google.com/store/apps/details?id=org.libredb.mobile) and the [App Store](https://apps.apple.com/app/id6830752938).
+
 Milestones M2 to M5 are done, each checked end to end on the Android emulator against `tool/studio-dev`.
 `tool/studio-dev` now runs Studio 1.1.0, the first release with the bearer channel the app needs.
-M6, the first store release, is in progress: the app is not in a store yet.
-The iOS build is still to be checked on macOS ([#91](https://github.com/libredb/libredb-mobile/issues/91), [#199](https://github.com/libredb/libredb-mobile/issues/199)).
+M6, the first store release, has shipped; its walkthroughs on a physical Android phone ([#196](https://github.com/libredb/libredb-mobile/issues/196)) and on iOS ([#91](https://github.com/libredb/libredb-mobile/issues/91), [#199](https://github.com/libredb/libredb-mobile/issues/199)) are still open.
 
 | Feature | Status |
 | --- | --- |
@@ -28,7 +29,8 @@ The iOS build is still to be checked on macOS ([#91](https://github.com/libredb/
 | App lock, screen capture protection, Remove my data and https only for a prod build | Done (M6) |
 | Certificate pinning, off by default | Done (M6) |
 | Release signing, obfuscation and a tag-driven pipeline to Play internal testing | Done (M6) |
-| Store listing and a walkthrough on a physical phone | In progress (M6) |
+| Store listing on Google Play and the App Store | Done (M6) |
+| Walkthroughs on a physical phone and on iOS | In progress (M6) |
 | Editor power tools and admin on the go | Planned (M7, M8) |
 | Grant a connection as an admin | Planned, needs Platform v1 |
 
