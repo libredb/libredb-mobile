@@ -287,7 +287,7 @@ void main() {
       expect(notice, hasLength(1));
       final text = notice.single.paragraphs.map((paragraph) => paragraph.text).join('\n');
       expect(text, contains('LibreDB Mobile is licensed under the Elastic License 2.0'));
-      expect(text, contains('Copyright (c) 2025 Mehmet Cevheri BOZOGLAN'));
+      expect(text, contains('Copyright (c) 2025 SEKOYA GRUP BİLİŞİM VE TEKNOLOJİ LİMİTED ŞİRKETİ'));
       expect(text, contains('Permission is hereby granted, free of charge'));
     });
   });
